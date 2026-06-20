@@ -1,0 +1,38 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- secrets / env (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.local
+
+# --- node (web/admin) ---
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- java (backend) ---
+target/
+*.class
+.mvn/wrapper/*.jar
+
+# --- flutter (mobile) ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+
+# --- supabase ---
+backend/supabase/.branches
+backend/supabase/.temp
+**/.supabase/

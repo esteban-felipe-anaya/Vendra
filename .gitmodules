@@ -1,0 +1,30 @@
+# Vendra submodules.
+#
+# The agent scaffolds each component as its OWN local git repo (see docs/runbooks/submodules.md)
+# but does NOT create remotes or push. After you create the four remotes, set each URL below to the
+# real remote, then run:
+#
+#   git submodule sync && git submodule update --init --recursive
+#
+# Until remotes exist these are placeholders. See docs/runbooks/submodules.md for the exact steps to
+# convert the nested repos into wired submodules.
+
+[submodule "backend"]
+	path = backend
+	url = https://github.com/esteban-felipe-anaya/Vendra-Backend.git
+	branch = main
+
+[submodule "web"]
+	path = web
+	url = https://github.com/esteban-felipe-anaya/Vendra-Web.git
+	branch = main
+
+[submodule "admin"]
+	path = admin
+	url = https://github.com/esteban-felipe-anaya/Vendra-Admin.git
+	branch = main
+
+[submodule "mobile"]
+	path = mobile
+	url = https://github.com/esteban-felipe-anaya/Vendra-Mobile.git
+	branch = main

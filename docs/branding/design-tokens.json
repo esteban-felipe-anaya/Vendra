@@ -1,0 +1,107 @@
+{
+  "$schema": "https://design-tokens.github.io/format/tokens.schema.json",
+  "meta": {
+    "name": "Vendra Design Tokens",
+    "description": "Single source of truth for Vendra brand. Consumed by web (MUI), admin (MUI) and mobile (Material 3 seed). Do not redefine colors locally — import from here.",
+    "version": "1.0.0"
+  },
+  "color": {
+    "brand": {
+      "primary":        { "value": "#5A31F4", "comment": "Vendra indigo-violet — primary brand" },
+      "primaryDark":    { "value": "#4322C9" },
+      "primaryDarker":  { "value": "#33199B" },
+      "primaryLight":   { "value": "#7E5DF7" },
+      "primaryLighter": { "value": "#E9E3FE", "comment": "tint / hover surfaces" },
+      "onPrimary":      { "value": "#FFFFFF" }
+    },
+    "accent": {
+      "emerald":        { "value": "#10B981", "comment": "success / delivery momentum" },
+      "emeraldDark":    { "value": "#0E9F70" },
+      "emeraldLight":   { "value": "#D1FAE5" },
+      "onEmerald":      { "value": "#FFFFFF" }
+    },
+    "semantic": {
+      "success": { "value": "#10B981" },
+      "warning": { "value": "#F59E0B" },
+      "error":   { "value": "#EF4444" },
+      "info":    { "value": "#3B82F6" }
+    },
+    "neutral": {
+      "0":   { "value": "#FFFFFF" },
+      "50":  { "value": "#F8FAFC" },
+      "100": { "value": "#F1F5F9" },
+      "200": { "value": "#E2E8F0" },
+      "300": { "value": "#CBD5E1" },
+      "400": { "value": "#94A3B8" },
+      "500": { "value": "#64748B" },
+      "600": { "value": "#475569" },
+      "700": { "value": "#334155" },
+      "800": { "value": "#1E293B" },
+      "900": { "value": "#0F172A" },
+      "950": { "value": "#020617" }
+    },
+    "status": {
+      "placed":          { "value": "#64748B" },
+      "accepted":        { "value": "#3B82F6" },
+      "preparing":       { "value": "#8B5CF6" },
+      "ready":           { "value": "#F59E0B" },
+      "courier_assigned":{ "value": "#6366F1" },
+      "picked_up":       { "value": "#0EA5E9" },
+      "on_the_way":      { "value": "#14B8A6" },
+      "delivered":       { "value": "#10B981" },
+      "cancelled":       { "value": "#EF4444" },
+      "rejected":        { "value": "#DC2626" }
+    }
+  },
+  "font": {
+    "family": {
+      "display": { "value": "Plus Jakarta Sans", "comment": "headings / wordmark" },
+      "body":    { "value": "Inter" },
+      "mono":    { "value": "JetBrains Mono" }
+    },
+    "weight": {
+      "regular":  { "value": "400" },
+      "medium":   { "value": "500" },
+      "semibold": { "value": "600" },
+      "bold":     { "value": "700" },
+      "extrabold":{ "value": "800" }
+    },
+    "size": {
+      "xs":   { "value": "0.75rem" },
+      "sm":   { "value": "0.875rem" },
+      "base": { "value": "1rem" },
+      "lg":   { "value": "1.125rem" },
+      "xl":   { "value": "1.25rem" },
+      "2xl":  { "value": "1.5rem" },
+      "3xl":  { "value": "1.875rem" },
+      "4xl":  { "value": "2.25rem" },
+      "5xl":  { "value": "3rem" }
+    }
+  },
+  "radius": {
+    "sm":   { "value": "6px" },
+    "md":   { "value": "10px" },
+    "lg":   { "value": "16px" },
+    "xl":   { "value": "24px" },
+    "pill": { "value": "999px" }
+  },
+  "space": {
+    "0": { "value": "0px" },
+    "1": { "value": "4px" },
+    "2": { "value": "8px" },
+    "3": { "value": "12px" },
+    "4": { "value": "16px" },
+    "5": { "value": "20px" },
+    "6": { "value": "24px" },
+    "8": { "value": "32px" },
+    "10": { "value": "40px" },
+    "12": { "value": "48px" },
+    "16": { "value": "64px" }
+  },
+  "shadow": {
+    "sm": { "value": "0 1px 2px 0 rgba(15,23,42,0.06)" },
+    "md": { "value": "0 4px 12px -2px rgba(15,23,42,0.10)" },
+    "lg": { "value": "0 12px 32px -8px rgba(15,23,42,0.16)" },
+    "brand": { "value": "0 8px 24px -6px rgba(90,49,244,0.40)" }
+  }
+}

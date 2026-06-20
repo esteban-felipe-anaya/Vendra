@@ -1,0 +1,3193 @@
+{
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "Vendra API",
+    "description" : "Multi-vendor marketplace API. Authenticate with Supabase Auth and call with `Authorization: Bearer <jwt>`. Roles: customer | shop | courier | admin.",
+    "contact" : {
+      "name" : "Vendra"
+    },
+    "license" : {
+      "name" : "MIT"
+    },
+    "version" : "0.1.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost:59912",
+    "description" : "Generated server url"
+  } ],
+  "security" : [ {
+    "supabaseJwt" : [ ]
+  } ],
+  "tags" : [ {
+    "name" : "Admin",
+    "description" : "Platform administration: moderation, settings, oversight"
+  }, {
+    "name" : "Shop",
+    "description" : "Merchant shop profile and dashboard"
+  }, {
+    "name" : "Orders (shop)",
+    "description" : "Merchant order fulfillment"
+  }, {
+    "name" : "Uploads",
+    "description" : "Signed direct-to-storage upload URLs"
+  }, {
+    "name" : "Me",
+    "description" : "Current user profile, notifications, addresses, wishlist"
+  }, {
+    "name" : "Checkout",
+    "description" : "Quote and place multi-shop orders"
+  }, {
+    "name" : "Cart",
+    "description" : "Multi-shop customer cart"
+  }, {
+    "name" : "Catalog",
+    "description" : "Public browse: categories, shops, products, reviews"
+  }, {
+    "name" : "Courier",
+    "description" : "Dispatch offers and delivery flow"
+  }, {
+    "name" : "Shop onboarding",
+    "description" : "Stripe Connect onboarding for payouts"
+  }, {
+    "name" : "Orders (customer)",
+    "description" : "Order history and tracking"
+  }, {
+    "name" : "Shop products",
+    "description" : "Merchant product catalog management"
+  }, {
+    "name" : "Reviews",
+    "description" : "Customer reviews of purchased products"
+  } ],
+  "paths" : {
+    "/api/v1/shop/products/{id}" : {
+      "put" : {
+        "tags" : [ "Shop products" ],
+        "summary" : "Update one of my products",
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Shop products" ],
+        "summary" : "Delete one of my products",
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses/{id}" : {
+      "put" : {
+        "tags" : [ "Me" ],
+        "summary" : "Update a saved address",
+        "operationId" : "updateAddress",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddressRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AddressDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Me" ],
+        "summary" : "Delete a saved address",
+        "operationId" : "deleteAddress",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courier/availability" : {
+      "put" : {
+        "tags" : [ "Courier" ],
+        "summary" : "Set availability: offline | available | busy",
+        "operationId" : "availability",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AvailabilityRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/settings" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Get platform commission/fee settings",
+        "operationId" : "settings",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Update platform commission/fee settings",
+        "operationId" : "updateSettings",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SettingsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/promos/{id}" : {
+      "put" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Update a promo",
+        "operationId" : "updatePromo",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PromoRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PromoDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Delete a promo",
+        "operationId" : "deletePromo",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/categories/{id}" : {
+      "put" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Update a category",
+        "operationId" : "updateCategory",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CategoryRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CategoryDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Delete a category",
+        "operationId" : "deleteCategory",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/webhooks/stripe" : {
+      "post" : {
+        "tags" : [ "stripe-webhook-controller" ],
+        "operationId" : "handle",
+        "parameters" : [ {
+          "name" : "Stripe-Signature",
+          "in" : "header",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "string"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/sign" : {
+      "post" : {
+        "tags" : [ "Uploads" ],
+        "summary" : "Get a signed upload URL for products/shops/avatars",
+        "operationId" : "sign",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SignUploadRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UploadUrlResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/products" : {
+      "get" : {
+        "tags" : [ "Shop products" ],
+        "summary" : "List my shop's products",
+        "operationId" : "list",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProductDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Shop products" ],
+        "summary" : "Create a product in my shop",
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/products/{id}/images" : {
+      "post" : {
+        "tags" : [ "Shop products" ],
+        "summary" : "Append an image to one of my products",
+        "operationId" : "addImage",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductImageRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/orders/{subOrderId}/transition" : {
+      "post" : {
+        "tags" : [ "Orders (shop)" ],
+        "summary" : "Advance a sub-order: accepted | preparing | ready | rejected",
+        "operationId" : "transition",
+        "parameters" : [ {
+          "name" : "subOrderId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TransitionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SubOrderDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/onboarding/link" : {
+      "post" : {
+        "tags" : [ "Shop onboarding" ],
+        "summary" : "Create (or reuse) a Stripe account and return an onboarding link",
+        "operationId" : "link",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OnboardingLinkResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reviews" : {
+      "post" : {
+        "tags" : [ "Reviews" ],
+        "summary" : "Review a product you have received (delivered)",
+        "operationId" : "create_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateReviewRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReviewDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/cancel" : {
+      "post" : {
+        "tags" : [ "Orders (customer)" ],
+        "summary" : "Cancel an order (only while placed/accepted)",
+        "operationId" : "cancel",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OrderDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/wishlist/{productId}" : {
+      "post" : {
+        "tags" : [ "Me" ],
+        "summary" : "Add a product to my wishlist",
+        "operationId" : "addWishlist",
+        "parameters" : [ {
+          "name" : "productId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Me" ],
+        "summary" : "Remove a product from my wishlist",
+        "operationId" : "removeWishlist",
+        "parameters" : [ {
+          "name" : "productId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/notifications/{id}/read" : {
+      "post" : {
+        "tags" : [ "Me" ],
+        "summary" : "Mark a notification read",
+        "operationId" : "markRead",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/addresses" : {
+      "get" : {
+        "tags" : [ "Me" ],
+        "summary" : "List my saved addresses",
+        "operationId" : "addresses",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AddressDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Me" ],
+        "summary" : "Add a saved address",
+        "operationId" : "createAddress",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddressRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AddressDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courier/offers/{deliveryId}/accept" : {
+      "post" : {
+        "tags" : [ "Courier" ],
+        "summary" : "Accept an offer (first-accept-wins)",
+        "operationId" : "accept",
+        "parameters" : [ {
+          "name" : "deliveryId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeliveryDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courier/deliveries/{deliveryId}/transition" : {
+      "post" : {
+        "tags" : [ "Courier" ],
+        "summary" : "Advance delivery: picked_up | on_the_way | delivered",
+        "operationId" : "transition_1",
+        "parameters" : [ {
+          "name" : "deliveryId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TransitionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeliveryDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courier/deliveries/{deliveryId}/location" : {
+      "post" : {
+        "tags" : [ "Courier" ],
+        "summary" : "Post a courier location ping (drives the customer live map)",
+        "operationId" : "ping",
+        "parameters" : [ {
+          "name" : "deliveryId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LocationPingRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checkout" : {
+      "post" : {
+        "tags" : [ "Checkout" ],
+        "summary" : "Place the order; returns Stripe client secret for payment",
+        "operationId" : "place",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CheckoutRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CheckoutResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cart/items" : {
+      "post" : {
+        "tags" : [ "Cart" ],
+        "summary" : "Add an item to the cart",
+        "operationId" : "add",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddToCartRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CartDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/shops/{id}/suspend" : {
+      "post" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Suspend a shop",
+        "operationId" : "suspendShop",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminShopDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/shops/{id}/approve" : {
+      "post" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Approve a shop",
+        "operationId" : "approveShop",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminShopDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/promos" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all promos",
+        "operationId" : "promos",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PromoDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Create a promo",
+        "operationId" : "createPromo",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PromoRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PromoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products/{id}/moderate" : {
+      "post" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Activate or deactivate a product",
+        "operationId" : "moderateProduct",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ModerateProductRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/categories" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all categories",
+        "operationId" : "categories_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CategoryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Create a category",
+        "operationId" : "createCategory",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CategoryRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CategoryDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop" : {
+      "get" : {
+        "tags" : [ "Shop" ],
+        "summary" : "Get my shop profile",
+        "operationId" : "myShop",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ShopDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Shop" ],
+        "summary" : "Update my shop (name, description, logoUrl, bannerUrl)",
+        "operationId" : "update_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateShopRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ShopDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me" : {
+      "get" : {
+        "tags" : [ "Me" ],
+        "summary" : "Get my profile",
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Me" ],
+        "summary" : "Update my profile (fullName, phone, avatarUrl)",
+        "operationId" : "updateMe",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateProfileRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cart/items/{itemId}" : {
+      "delete" : {
+        "tags" : [ "Cart" ],
+        "summary" : "Remove a cart item",
+        "operationId" : "remove",
+        "parameters" : [ {
+          "name" : "itemId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CartDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Cart" ],
+        "summary" : "Update a cart item quantity",
+        "operationId" : "update_2",
+        "parameters" : [ {
+          "name" : "itemId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateCartItemRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CartDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shops" : {
+      "get" : {
+        "tags" : [ "Catalog" ],
+        "summary" : "List approved shops",
+        "operationId" : "shops",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ShopDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shops/{slug}" : {
+      "get" : {
+        "tags" : [ "Catalog" ],
+        "summary" : "Get a shop by slug",
+        "operationId" : "shop",
+        "parameters" : [ {
+          "name" : "slug",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ShopDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/orders" : {
+      "get" : {
+        "tags" : [ "Orders (shop)" ],
+        "summary" : "List sub-orders for my shop",
+        "operationId" : "list_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SubOrderDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/onboarding/status" : {
+      "get" : {
+        "tags" : [ "Shop onboarding" ],
+        "summary" : "Check whether payouts are enabled for my shop",
+        "operationId" : "status",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OnboardingStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shop/dashboard" : {
+      "get" : {
+        "tags" : [ "Shop" ],
+        "summary" : "Merchant dashboard metrics",
+        "operationId" : "dashboard",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ShopDashboardDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products" : {
+      "get" : {
+        "tags" : [ "Catalog" ],
+        "summary" : "Browse products (filter by category, shop, search query)",
+        "operationId" : "products",
+        "parameters" : [ {
+          "name" : "category",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "shop",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProductDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}" : {
+      "get" : {
+        "tags" : [ "Catalog" ],
+        "summary" : "Get product detail with images, variants and reviews",
+        "operationId" : "product",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}/reviews" : {
+      "get" : {
+        "tags" : [ "Catalog" ],
+        "summary" : "List reviews for a product",
+        "operationId" : "reviews",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ReviewDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders" : {
+      "get" : {
+        "tags" : [ "Orders (customer)" ],
+        "summary" : "List my orders",
+        "operationId" : "list_2",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OrderDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}" : {
+      "get" : {
+        "tags" : [ "Orders (customer)" ],
+        "summary" : "Get one of my orders with live sub-order + delivery state",
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OrderDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/wishlist" : {
+      "get" : {
+        "tags" : [ "Me" ],
+        "summary" : "List my wishlist products",
+        "operationId" : "wishlist",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProductDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/notifications" : {
+      "get" : {
+        "tags" : [ "Me" ],
+        "summary" : "List my notifications (newest first)",
+        "operationId" : "notifications",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/NotificationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courier/offers" : {
+      "get" : {
+        "tags" : [ "Courier" ],
+        "summary" : "List open delivery offers (when available)",
+        "operationId" : "offers",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DeliveryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courier/deliveries" : {
+      "get" : {
+        "tags" : [ "Courier" ],
+        "summary" : "List my deliveries (active + past)",
+        "operationId" : "deliveries",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DeliveryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checkout/quote" : {
+      "get" : {
+        "tags" : [ "Checkout" ],
+        "summary" : "Compute totals for the current cart (no order created)",
+        "operationId" : "quote",
+        "parameters" : [ {
+          "name" : "promoCode",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CheckoutQuoteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories" : {
+      "get" : {
+        "tags" : [ "Catalog" ],
+        "summary" : "List active categories",
+        "operationId" : "categories",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CategoryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cart" : {
+      "get" : {
+        "tags" : [ "Cart" ],
+        "summary" : "Get my cart grouped by shop",
+        "operationId" : "get_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CartDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Cart" ],
+        "summary" : "Clear the cart",
+        "operationId" : "clear",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/users" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all user profiles",
+        "operationId" : "users",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/UserDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/shops" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all shops",
+        "operationId" : "shops_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminShopDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all products",
+        "operationId" : "products_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProductDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/payouts" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all payout rows",
+        "operationId" : "payouts",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PayoutDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all orders (newest first)",
+        "operationId" : "orders",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OrderDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/{id}" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Get one order",
+        "operationId" : "order",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OrderDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/ledger" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all ledger entries",
+        "operationId" : "ledger",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/LedgerDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/dashboard" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "Platform dashboard metrics",
+        "operationId" : "dashboard_1",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DashboardDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/couriers" : {
+      "get" : {
+        "tags" : [ "Admin" ],
+        "summary" : "List all couriers",
+        "operationId" : "couriers",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AdminCourierDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "ProductRequest" : {
+        "required" : [ "name", "price" ],
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "stock" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "images" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "currency" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProductDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "shopId" : {
+            "type" : "string"
+          },
+          "shopName" : {
+            "type" : "string"
+          },
+          "categoryId" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "currency" : {
+            "type" : "string"
+          },
+          "stock" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "ratingAvg" : {
+            "type" : "number"
+          },
+          "ratingCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "soldCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AddressRequest" : {
+        "required" : [ "city", "line1", "recipient" ],
+        "type" : "object",
+        "properties" : {
+          "label" : {
+            "type" : "string"
+          },
+          "recipient" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "line1" : {
+            "type" : "string"
+          },
+          "line2" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "region" : {
+            "type" : "string"
+          },
+          "postalCode" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "lat" : {
+            "type" : "number"
+          },
+          "lng" : {
+            "type" : "number"
+          },
+          "isDefault" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AddressDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "recipient" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "line1" : {
+            "type" : "string"
+          },
+          "line2" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "region" : {
+            "type" : "string"
+          },
+          "postalCode" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "lat" : {
+            "type" : "number"
+          },
+          "lng" : {
+            "type" : "number"
+          },
+          "isDefault" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AvailabilityRequest" : {
+        "required" : [ "availability" ],
+        "type" : "object",
+        "properties" : {
+          "availability" : {
+            "type" : "string"
+          }
+        }
+      },
+      "MessageResponse" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SettingsRequest" : {
+        "type" : "object",
+        "properties" : {
+          "commissionRate" : {
+            "type" : "number"
+          },
+          "baseDeliveryFee" : {
+            "type" : "number"
+          },
+          "courierFeeShare" : {
+            "type" : "number"
+          },
+          "taxRate" : {
+            "type" : "number"
+          },
+          "currency" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SettingsDto" : {
+        "type" : "object",
+        "properties" : {
+          "commissionRate" : {
+            "type" : "number"
+          },
+          "baseDeliveryFee" : {
+            "type" : "number"
+          },
+          "courierFeeShare" : {
+            "type" : "number"
+          },
+          "taxRate" : {
+            "type" : "number"
+          },
+          "currency" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PromoRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "discountType" : {
+            "type" : "string"
+          },
+          "amount" : {
+            "type" : "number"
+          },
+          "minSubtotal" : {
+            "type" : "number"
+          },
+          "maxRedemptions" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "isActive" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PromoDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "discountType" : {
+            "type" : "string"
+          },
+          "amount" : {
+            "type" : "number"
+          },
+          "minSubtotal" : {
+            "type" : "number"
+          },
+          "maxRedemptions" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "redeemedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "isActive" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "CategoryRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "icon" : {
+            "type" : "string"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CategoryDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "icon" : {
+            "type" : "string"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "SignUploadRequest" : {
+        "required" : [ "bucket", "filename" ],
+        "type" : "object",
+        "properties" : {
+          "bucket" : {
+            "type" : "string"
+          },
+          "filename" : {
+            "type" : "string"
+          }
+        }
+      },
+      "UploadUrlResponse" : {
+        "type" : "object",
+        "properties" : {
+          "uploadUrl" : {
+            "type" : "string"
+          },
+          "token" : {
+            "type" : "string"
+          },
+          "path" : {
+            "type" : "string"
+          },
+          "publicUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProductImageRequest" : {
+        "required" : [ "url" ],
+        "type" : "object",
+        "properties" : {
+          "url" : {
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "TransitionRequest" : {
+        "required" : [ "to" ],
+        "type" : "object",
+        "properties" : {
+          "to" : {
+            "type" : "string"
+          }
+        }
+      },
+      "DeliveryDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "subOrderId" : {
+            "type" : "string"
+          },
+          "orderId" : {
+            "type" : "string"
+          },
+          "courierId" : {
+            "type" : "string"
+          },
+          "courierName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "pickupLat" : {
+            "type" : "number"
+          },
+          "pickupLng" : {
+            "type" : "number"
+          },
+          "pickupLabel" : {
+            "type" : "string"
+          },
+          "dropoffLat" : {
+            "type" : "number"
+          },
+          "dropoffLng" : {
+            "type" : "number"
+          },
+          "dropoffLabel" : {
+            "type" : "string"
+          },
+          "courierFee" : {
+            "type" : "number"
+          },
+          "lastLocation" : {
+            "$ref" : "#/components/schemas/LocationDto"
+          }
+        }
+      },
+      "LocationDto" : {
+        "type" : "object",
+        "properties" : {
+          "lat" : {
+            "type" : "number"
+          },
+          "lng" : {
+            "type" : "number"
+          },
+          "heading" : {
+            "type" : "number"
+          },
+          "at" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OrderItemDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "productId" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "unitPrice" : {
+            "type" : "number"
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lineTotal" : {
+            "type" : "number"
+          }
+        }
+      },
+      "SubOrderDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "orderId" : {
+            "type" : "string"
+          },
+          "shopId" : {
+            "type" : "string"
+          },
+          "shopName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "itemsSubtotal" : {
+            "type" : "number"
+          },
+          "shopPayout" : {
+            "type" : "number"
+          },
+          "payoutStatus" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderItemDto"
+            }
+          },
+          "delivery" : {
+            "$ref" : "#/components/schemas/DeliveryDto"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OnboardingLinkResponse" : {
+        "type" : "object",
+        "properties" : {
+          "url" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CreateReviewRequest" : {
+        "required" : [ "productId" ],
+        "type" : "object",
+        "properties" : {
+          "productId" : {
+            "type" : "string"
+          },
+          "rating" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ReviewDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "productId" : {
+            "type" : "string"
+          },
+          "userId" : {
+            "type" : "string"
+          },
+          "userName" : {
+            "type" : "string"
+          },
+          "userAvatar" : {
+            "type" : "string"
+          },
+          "rating" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OrderDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "customerId" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "paymentStatus" : {
+            "type" : "string"
+          },
+          "itemsSubtotal" : {
+            "type" : "number"
+          },
+          "deliveryFee" : {
+            "type" : "number"
+          },
+          "tax" : {
+            "type" : "number"
+          },
+          "discount" : {
+            "type" : "number"
+          },
+          "total" : {
+            "type" : "number"
+          },
+          "shipTo" : {
+            "type" : "object"
+          },
+          "subOrders" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SubOrderDto"
+            }
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "LocationPingRequest" : {
+        "required" : [ "lat", "lng" ],
+        "type" : "object",
+        "properties" : {
+          "lat" : {
+            "type" : "number"
+          },
+          "lng" : {
+            "type" : "number"
+          },
+          "heading" : {
+            "type" : "number"
+          }
+        }
+      },
+      "CheckoutRequest" : {
+        "required" : [ "addressId" ],
+        "type" : "object",
+        "properties" : {
+          "addressId" : {
+            "type" : "string"
+          },
+          "promoCode" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CheckoutQuoteDto" : {
+        "type" : "object",
+        "properties" : {
+          "itemsSubtotal" : {
+            "type" : "number"
+          },
+          "deliveryFee" : {
+            "type" : "number"
+          },
+          "tax" : {
+            "type" : "number"
+          },
+          "discount" : {
+            "type" : "number"
+          },
+          "total" : {
+            "type" : "number"
+          },
+          "platformCommission" : {
+            "type" : "number"
+          },
+          "perShop" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ShopBreakdown"
+            }
+          }
+        }
+      },
+      "CheckoutResponse" : {
+        "type" : "object",
+        "properties" : {
+          "orderId" : {
+            "type" : "string"
+          },
+          "clientSecret" : {
+            "type" : "string"
+          },
+          "paymentIntentId" : {
+            "type" : "string"
+          },
+          "quote" : {
+            "$ref" : "#/components/schemas/CheckoutQuoteDto"
+          }
+        }
+      },
+      "ShopBreakdown" : {
+        "type" : "object",
+        "properties" : {
+          "shopId" : {
+            "type" : "string"
+          },
+          "shopName" : {
+            "type" : "string"
+          },
+          "subtotal" : {
+            "type" : "number"
+          },
+          "commission" : {
+            "type" : "number"
+          },
+          "payout" : {
+            "type" : "number"
+          }
+        }
+      },
+      "AddToCartRequest" : {
+        "required" : [ "productId" ],
+        "type" : "object",
+        "properties" : {
+          "productId" : {
+            "type" : "string"
+          },
+          "variantId" : {
+            "type" : "string"
+          },
+          "quantity" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CartDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "shops" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CartShopGroupDto"
+            }
+          },
+          "itemsSubtotal" : {
+            "type" : "number"
+          },
+          "itemCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CartItemDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "productId" : {
+            "type" : "string"
+          },
+          "variantId" : {
+            "type" : "string"
+          },
+          "shopId" : {
+            "type" : "string"
+          },
+          "shopName" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "imageUrl" : {
+            "type" : "string"
+          },
+          "unitPrice" : {
+            "type" : "number"
+          },
+          "quantity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "lineTotal" : {
+            "type" : "number"
+          },
+          "stockAvailable" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CartShopGroupDto" : {
+        "type" : "object",
+        "properties" : {
+          "shopId" : {
+            "type" : "string"
+          },
+          "shopName" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CartItemDto"
+            }
+          },
+          "subtotal" : {
+            "type" : "number"
+          }
+        }
+      },
+      "AdminShopDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "bannerUrl" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "ownerId" : {
+            "type" : "string"
+          },
+          "ownerName" : {
+            "type" : "string"
+          },
+          "ratingAvg" : {
+            "type" : "number"
+          },
+          "ratingCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ModerateProductRequest" : {
+        "type" : "object",
+        "properties" : {
+          "isActive" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "UpdateShopRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "bannerUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ShopDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "bannerUrl" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "ratingAvg" : {
+            "type" : "number"
+          },
+          "ratingCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "UpdateProfileRequest" : {
+        "type" : "object",
+        "properties" : {
+          "fullName" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "avatarUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProfileDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "avatarUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "UpdateCartItemRequest" : {
+        "type" : "object",
+        "properties" : {
+          "quantity" : {
+            "minimum" : 1,
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "OnboardingStatusResponse" : {
+        "type" : "object",
+        "properties" : {
+          "payoutsEnabled" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ShopDashboardDto" : {
+        "type" : "object",
+        "properties" : {
+          "ordersTotal" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ordersToday" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "revenue" : {
+            "type" : "number"
+          },
+          "pending" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "productCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ratingAvg" : {
+            "type" : "number"
+          },
+          "recentOrders" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SubOrderDto"
+            }
+          }
+        }
+      },
+      "ProductDetailDto" : {
+        "type" : "object",
+        "properties" : {
+          "product" : {
+            "$ref" : "#/components/schemas/ProductDto"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "images" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "variants" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VariantDto"
+            }
+          },
+          "reviews" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ReviewDto"
+            }
+          }
+        }
+      },
+      "VariantDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "sku" : {
+            "type" : "string"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "stock" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "NotificationDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "refType" : {
+            "type" : "string"
+          },
+          "refId" : {
+            "type" : "string"
+          },
+          "isRead" : {
+            "type" : "boolean"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "UserDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "avatarUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PayoutDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "payeeType" : {
+            "type" : "string"
+          },
+          "shopId" : {
+            "type" : "string"
+          },
+          "courierId" : {
+            "type" : "string"
+          },
+          "subOrderId" : {
+            "type" : "string"
+          },
+          "deliveryId" : {
+            "type" : "string"
+          },
+          "amount" : {
+            "type" : "number"
+          },
+          "currency" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "stripeTransferId" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "LedgerDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "orderId" : {
+            "type" : "string"
+          },
+          "subOrderId" : {
+            "type" : "string"
+          },
+          "entryType" : {
+            "type" : "string"
+          },
+          "amount" : {
+            "type" : "number"
+          },
+          "currency" : {
+            "type" : "string"
+          },
+          "memo" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "DashboardDto" : {
+        "type" : "object",
+        "properties" : {
+          "gmv" : {
+            "type" : "number"
+          },
+          "ordersCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "activeCouriers" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "shopsCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "productsCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "topShops" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TopShopDto"
+            }
+          },
+          "recentOrders" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OrderDto"
+            }
+          },
+          "ledgerBalance" : {
+            "type" : "number"
+          }
+        }
+      },
+      "TopShopDto" : {
+        "type" : "object",
+        "properties" : {
+          "shopId" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "revenue" : {
+            "type" : "number"
+          }
+        }
+      },
+      "AdminCourierDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "profileId" : {
+            "type" : "string"
+          },
+          "profileName" : {
+            "type" : "string"
+          },
+          "vehicleType" : {
+            "type" : "string"
+          },
+          "availability" : {
+            "type" : "string"
+          },
+          "currentLat" : {
+            "type" : "number"
+          },
+          "currentLng" : {
+            "type" : "number"
+          },
+          "payoutsEnabled" : {
+            "type" : "boolean"
+          },
+          "ratingAvg" : {
+            "type" : "number"
+          },
+          "ratingCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "supabaseJwt" : {
+        "type" : "http",
+        "description" : "Supabase-issued JWT (verified via JWKS).",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}

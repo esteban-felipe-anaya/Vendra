@@ -1,0 +1,15 @@
+<svg width="520" height="128" viewBox="0 0 520 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vendra">
+  <defs>
+    <linearGradient id="vendraBg2" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B45F6"/>
+      <stop offset="1" stop-color="#5A31F4"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,8) scale(0.4375)">
+    <rect x="0" y="0" width="240" height="240" rx="56" fill="url(#vendraBg2)"/>
+    <path d="M62 66 L114 174 L142 116" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M142 116 C160 80 168 64 190 50" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M158 48 L194 42 L188 78" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <text x="128" y="84" font-family="'Plus Jakarta Sans','Inter',system-ui,sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#0F172A">Vendra</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vendra">
+  <defs>
+    <linearGradient id="vendraBg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B45F6"/>
+      <stop offset="1" stop-color="#5A31F4"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded-square brand mark -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#vendraBg)"/>
+  <!-- White "V" — a shopping-bag V whose right stroke extends up into a delivery swoosh/arrow -->
+  <path d="M70 74 L122 182 L150 124"
+        stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M150 124 C168 88 176 72 198 58"
+        stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Arrowhead — upward delivery momentum -->
+  <path d="M166 56 L202 50 L196 86"
+        stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
